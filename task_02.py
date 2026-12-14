@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 import cv2
 import numpy as np
 import math
@@ -119,6 +120,9 @@ def task_02(args):
     imgA = cv2.imread(args.a)
     imgB = cv2.imread(args.b)
     imgC = cv2.imread(args.c)
+    for path, image in ((args.a, imgA), (args.b, imgB), (args.c, imgC)):
+        if image is None:
+            raise FileNotFoundError(f"Could not read image: {path}")
 
 
     '''
@@ -312,8 +316,8 @@ def task_02(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--a", type=str, default="./data/A.png", help="Image A path")
-    parser.add_argument("--b", type=str, default="./data/B.png", help="Image B path")
-    parser.add_argument("--c", type=str, default="./data/C.png", help="Image C path")
+    parser.add_argument("--a", type=str, default=str(Path(__file__).resolve().parent / "data" / "A.png"), help="Image A path")
+    parser.add_argument("--b", type=str, default=str(Path(__file__).resolve().parent / "data" / "B.png"), help="Image B path")
+    parser.add_argument("--c", type=str, default=str(Path(__file__).resolve().parent / "data" / "C.png"), help="Image C path")
     args = parser.parse_args()
     task_02(args)

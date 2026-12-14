@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import cv2
 import random
@@ -185,7 +187,8 @@ def stitch_multiple_images(images, homographies):
 
 def task_03():
     # Load all images
-    image_paths = [r'./data/Fuji_1.png', r'./data/Fuji_2.png', r'./data/Fuji_3.png']
+    data_dir = Path(__file__).resolve().parent / "data"
+    image_paths = [str(data_dir / f"Fuji_{i}.png") for i in range(1, 4)]
     # --- YOUR CODE HERE ---#
     # TODO read the images and extract key-points
 
@@ -195,7 +198,10 @@ def task_03():
     # Read the images and store them in  a list
     Images = []
     for i in range (num_imgs):
-        Images.append(cv2.imread(image_paths[i]))
+        image = cv2.imread(image_paths[i])
+        if image is None:
+            raise FileNotFoundError(f"Could not read image: {image_paths[i]}")
+        Images.append(image)
 
     # Convert The images to gray scale to be able to use SIFT algorithm on it  and store them in a list
     Images_Gray = []
